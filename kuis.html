@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NETLAB 3D — Kuis & Evaluasi</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#eaf2ff;font:15px Arial,sans-serif}
+header{padding:14px 20px;background:#0d1a2c;border-bottom:1px solid #29415f}
+.topbar{max-width:1000px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:2px;color:#55d9e8;font-weight:bold}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{color:#b9cbe0;text-decoration:none;border:1px solid #36516f;border-radius:9px;padding:8px 10px;font-size:13px}
+nav a.active,nav a:hover{background:#08728a;color:white}
+main{max-width:900px;margin:25px auto;padding:18px}.panel{background:#111f34;border:1px solid #29415f;border-radius:18px;padding:22px}
+h1{margin:0 0 8px}p{color:#a9bdd5;line-height:1.55}.question{padding:16px;margin:14px 0;background:#0a1525;border:1px solid #29415f;border-radius:12px}
+label{display:block;padding:8px 4px;cursor:pointer}button{border:0;border-radius:9px;padding:11px 16px;background:#08728a;color:white;cursor:pointer}
+#result{margin-top:16px;padding:14px;border-radius:10px;background:#0a1525;line-height:1.6;display:none}
+@media(max-width:600px){main{padding:12px}header{padding:12px}nav a{font-size:12px;padding:7px}}
+</style>
+</head>
+<body>
+<header><div class="topbar"><div class="brand">NETLAB 3D · INTERACTIVE COMPUTER NETWORKING</div>
+<nav><a href="index.html">Laboratorium 3D</a><a href="ar.html">Laboratorium AR</a><a href="ai.html">AI Tutor</a><a class="active" href="kuis.html">Kuis & Evaluasi</a></nav></div></header>
+<main><section class="panel">
+<div class="brand">EVALUASI PEMBELAJARAN</div><h1>Kuis Jaringan Komputer</h1>
+<p>Jawab pertanyaan berikut untuk memeriksa pemahaman tentang LAN, switch, router, dan komunikasi client-server.</p>
+<form id="quiz">
+<div class="question"><strong>1. Perangkat yang menghubungkan beberapa komputer dalam satu jaringan LAN dan meneruskan frame berdasarkan alamat MAC adalah...</strong>
+<label><input type="radio" name="q1" value="a"> Router</label><label><input type="radio" name="q1" value="b"> Switch</label><label><input type="radio" name="q1" value="c"> Modem</label></div>
+<div class="question"><strong>2. Perangkat yang menghubungkan jaringan yang berbeda dan meneruskan paket IP adalah...</strong>
+<label><input type="radio" name="q2" value="a"> Switch</label><label><input type="radio" name="q2" value="b"> Hub</label><label><input type="radio" name="q2" value="c"> Router</label></div>
+<div class="question"><strong>3. Dalam model client-server, komputer client pada umumnya...</strong>
+<label><input type="radio" name="q3" value="a"> Meminta layanan atau sumber daya dari server</label><label><input type="radio" name="q3" value="b"> Selalu meneruskan paket antarjaringan</label><label><input type="radio" name="q3" value="c"> Menggantikan fungsi semua switch</label></div>
+<div class="question"><strong>4. Alamat IP digunakan untuk...</strong>
+<label><input type="radio" name="q4" value="a"> Mengatur kecerahan layar</label><label><input type="radio" name="q4" value="b"> Mengidentifikasi perangkat pada jaringan IP</label><label><input type="radio" name="q4" value="c"> Menentukan jenis kabel listrik</label></div>
+<div class="question"><strong>5. DNS berfungsi untuk...</strong>
+<label><input type="radio" name="q5" value="a"> Mengubah nama domain menjadi alamat IP</label><label><input type="radio" name="q5" value="b"> Menghubungkan monitor ke komputer</label><label><input type="radio" name="q5" value="c"> Menyimpan daya listrik router</label></div>
+<button type="submit">Periksa Jawaban</button>
+</form><div id="result" aria-live="polite"></div>
+</section></main>
+<script>
+document.getElementById("quiz").addEventListener("submit",e=>{
+ e.preventDefault();
+ const key={q1:"b",q2:"c",q3:"a",q4:"b",q5:"a"};
+ let score=0,missing=[];
+ for(const [q,a] of Object.entries(key)){const chosen=document.querySelector(`input[name="${q}"]:checked`);if(!chosen)missing.push(q);else if(chosen.value===a)score++;}
+ const result=document.getElementById("result");result.style.display="block";
+ if(missing.length){result.textContent="Masih ada "+missing.length+" soal yang belum dijawab. Lengkapi semua soal terlebih dahulu.";return;}
+ const feedback=score===5?"Sangat baik! Semua jawaban benar.":score>=3?"Cukup baik. Pelajari kembali konsep yang belum tepat.":"Ayo pelajari kembali materi Laboratorium 3D dan AI Tutor.";
+ result.innerHTML=`<strong>Nilai: ${score*20}/100 (${score} dari 5 benar)</strong><br>${feedback}`;
+});
+</script>
+</body></html>
