@@ -3,91 +3,183 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NETLAB 3D — AR Router</title>
+<title>NETLAB 3D — Laboratorium Jaringan</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08111f;color:#eaf2ff;font:15px Arial,sans-serif}
-header{padding:16px 20px;background:#0d1a2c;border-bottom:1px solid #29415f}
+header{padding:14px 22px;background:#0d1a2c;border-bottom:1px solid #29415f}
+.topbar{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:#b9cbe0;text-decoration:none;border:1px solid #36516f;border-radius:9px;padding:9px 12px;font-size:13px}
+.nav a:hover,.nav a.active{background:#08728a;border-color:#2ab0c6;color:white}
 .brand{font-size:12px;letter-spacing:2px;color:#55d9e8;font-weight:bold}
-main{max-width:900px;margin:auto;padding:22px}
-h1{font-size:clamp(25px,4vw,36px);margin:9px 0}
-p{color:#afc1d7;line-height:1.55}
-.card{background:#122139;border:1px solid #29415f;border-radius:14px;padding:16px;margin:16px 0}
-button,a.btn{display:inline-block;background:#08728a;color:white;border:1px solid #2ab0c6;padding:11px 15px;border-radius:9px;text-decoration:none;cursor:pointer}
-#arbox{position:relative;width:100%;min-height:300px;background:#02060b;border-radius:12px;overflow:hidden}
-a-scene{width:100%;height:65vh!important;min-height:420px;display:block}
-#status{position:absolute;z-index:10;left:10px;right:10px;top:10px;background:#071626d9;padding:10px;border-radius:8px;color:#8ce8bd;font-size:13px}
-.small{font-size:12px;color:#90a7c2}
-ol{color:#c5d4e6;line-height:1.7;padding-left:22px}
-@media(max-width:600px){main{padding:15px}a-scene{height:68vh!important;min-height:390px}}
+main{max-width:1200px;margin:auto;padding:20px}
+h1{font-size:clamp(24px,4vw,36px);margin:8px 0}p{color:#a8bad0;line-height:1.5}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:15px}
+#stage{height:610px;background:radial-gradient(ellipse at center,#172d49,#081321 75%);border:1px solid #29415f;border-radius:15px;overflow:hidden;position:relative}
+#stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:14px;top:12px;background:#0b192bcc;border:1px solid #36516f;border-radius:9px;padding:9px 12px;color:#bdd0e5;font-size:12px;pointer-events:none}
+.panel{background:#111f33;border:1px solid #29415f;border-radius:14px;padding:17px;margin-bottom:13px}
+.panel h2{font-size:18px;margin:0 0 12px}
+#deviceName{color:#55d9e8;font-size:17px;font-weight:bold}
+#deviceDesc{color:#b5c6da;line-height:1.5;min-height:105px}
+button{background:#173651;color:#eff8ff;border:1px solid #3a6386;padding:11px 13px;border-radius:9px;cursor:pointer;margin:4px 3px 4px 0}
+button.primary{background:#08728a;border-color:#2ab0c6}button:hover{filter:brightness(1.2)}
+#status{font-size:13px;color:#65dda6;min-height:40px;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:12px;color:#a8bad0;font-size:12px;margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+footer{max-width:1200px;margin:auto;padding:0 20px 25px;color:#8499b3;font-size:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}#stage{height:480px}}
+@media(max-width:520px){header{padding:12px}.nav a{padding:8px 10px;font-size:12px}}
 </style>
-<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
 </head>
 <body>
-<header><div class="brand">NETLAB 3D · AUGMENTED REALITY</div></header>
+<header>
+<div class="topbar">
+  <div class="brand">NETLAB 3D · INTERACTIVE COMPUTER NETWORKING</div>
+  <nav class="nav">
+    <a class="active" href="index.html">Laboratorium 3D</a>
+    <a href="ar.html">Laboratorium AR</a>
+  </nav>
+</div>
+</header>
 <main>
-<div class="brand">LABORATORIUM AR</div>
-<h1>Melihat Router dalam Augmented Reality</h1>
-<p>Arahkan kamera ke marker HIRO. Model router 3D akan muncul di atas marker. Gerakkan HP mengitari marker untuk melihat model dari sudut berbeda.</p>
-<div class="card">
-<strong>Petunjuk penggunaan</strong>
-<ol>
-<li>Buka halaman ini melalui browser HP (Chrome disarankan).</li>
-<li>Izinkan akses kamera ketika browser meminta izin.</li>
-<li>Siapkan marker HIRO yang dicetak atau dibuka pada layar perangkat lain.</li>
-<li>Arahkan kamera ke marker sampai model router muncul.</li>
-</ol>
-<p class="small">Catatan: kamera membutuhkan halaman HTTPS atau localhost. Membuka file HTML langsung (file://) biasanya tidak dapat mengaktifkan kamera.</p>
-<a class="btn" href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/HIRO.jpg" target="_blank" rel="noopener">Buka gambar marker HIRO</a>
+<div class="brand">LABORATORIUM VIRTUAL</div>
+<h1>Visualisasi Jaringan Komputer 3D</h1>
+<p>Jelajahi perangkat jaringan dalam ruang 3D. Klik perangkat untuk mengetahui fungsinya, lalu jalankan simulasi pengiriman paket dari Client menuju Server. Geser untuk memutar kamera dan scroll untuk memperbesar tampilan.</p>
+<div class="layout">
+<section>
+<div id="stage"><div class="hint">Klik objek · Geser untuk memutar · Scroll untuk zoom</div></div>
+<div class="legend">
+<span><i class="dot" style="background:#49d8e8"></i>Client</span>
+<span><i class="dot" style="background:#f5bd58"></i>Switch</span>
+<span><i class="dot" style="background:#9b8cff"></i>Router</span>
+<span><i class="dot" style="background:#65dda6"></i>Server</span>
+<span><i class="dot" style="background:#fff176"></i>Paket data</span>
 </div>
-<div id="arbox">
-<div id="status">Status: menunggu kamera dan marker HIRO…</div>
-<a-scene embedded
-  vr-mode-ui="enabled: false"
-  renderer="logarithmicDepthBuffer: true; precision: mediump;"
-  arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best;">
-
-  <a-marker preset="hiro" id="hiroMarker">
-    <!-- Router: badan utama -->
-    <a-box position="0 0.45 0" width="1.35" height="0.28" depth="0.85"
-      material="color: #5146a5; metalness: 0.55; roughness: 0.32">
-      animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear"
-    </a-box>
-    <!-- Panel depan -->
-    <a-box position="0 0.45 0.435" width="1.12" height="0.13" depth="0.025"
-      material="color: #17243b"></a-box>
-    <!-- Lampu indikator -->
-    <a-sphere position="-0.43 0.48 0.46" radius="0.035" color="#42e69a"></a-sphere>
-    <a-sphere position="-0.28 0.48 0.46" radius="0.035" color="#42e69a"></a-sphere>
-    <a-sphere position="-0.13 0.48 0.46" radius="0.035" color="#ffd166"></a-sphere>
-    <a-sphere position="0.02 0.48 0.46" radius="0.035" color="#42e69a"></a-sphere>
-    <!-- Antena -->
-    <a-cylinder position="-0.48 0.88 -0.25" radius="0.025" height="0.75"
-      rotation="0 0 -10" color="#bac8dc"></a-cylinder>
-    <a-cylinder position="0.48 0.88 -0.25" radius="0.025" height="0.75"
-      rotation="0 0 10" color="#bac8dc"></a-cylinder>
-    <!-- Label -->
-    <a-text value="ROUTER JARINGAN" position="0 1.42 0" align="center"
-      color="#ffffff" width="3.8"></a-text>
-    <a-text value="Menghubungkan jaringan berbeda" position="0 1.20 0"
-      align="center" color="#b9eaff" width="3.1"></a-text>
-  </a-marker>
-  <a-entity camera></a-entity>
-</a-scene>
+</section>
+<aside>
+<div class="panel">
+<h2>Informasi perangkat</h2>
+<div id="deviceName">Pilih perangkat</div>
+<p id="deviceDesc">Klik komputer, switch, router, atau server pada laboratorium 3D untuk melihat penjelasannya.</p>
 </div>
-<div class="card">
-<strong>Apa yang dipelajari?</strong>
-<p>Router menghubungkan dua atau lebih jaringan yang berbeda dan meneruskan paket IP ke jaringan tujuan berdasarkan informasi routing. Pada model AR, amati badan router, antena, dan lampu indikator sebagai representasi perangkat.</p>
-<p class="small">Ini adalah model 3D edukatif sederhana, bukan replika perangkat router merek tertentu.</p>
+<div class="panel">
+<h2>Simulasi pengiriman data</h2>
+<p>Jalankan animasi paket data melalui jalur Client → Switch → Router → Server.</p>
+<button class="primary" id="start">▶ Kirim paket data</button>
+<button id="reset">↺ Ulangi</button>
+<div id="status">Status: menunggu simulasi.</div>
+</div>
+<div class="panel">
+<h2>Kontrol tampilan</h2>
+<button id="view">Atur tampilan awal</button>
+<p style="font-size:12px">Gunakan mouse atau jari untuk memutar sudut pandang. Scroll atau pinch untuk zoom.</p>
+</div>
+</aside>
 </div>
 </main>
-<script>
-const marker=document.getElementById('hiroMarker');
-const statusBox=document.getElementById('status');
-if(marker){
- marker.addEventListener('markerFound',()=>statusBox.textContent='Marker terdeteksi. Router 3D ditampilkan!');
- marker.addEventListener('markerLost',()=>statusBox.textContent='Marker tidak terlihat. Arahkan kamera kembali ke marker HIRO.');
+<footer>NETLAB 3D · Prototipe pembelajaran. Simulasi ini memvisualisasikan konsep jaringan, bukan mengirim paket melalui jaringan komputer sungguhan. Memerlukan koneksi internet untuk memuat pustaka Three.js.</footer>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
 }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const stage=document.getElementById('stage');
+window.addEventListener('error', (e) => {
+  const msg=document.getElementById('status');
+  if(msg) msg.textContent='Terjadi kesalahan saat memuat 3D: '+(e.message||'periksa koneksi internet/browser');
+});
+window.addEventListener('unhandledrejection', (e) => {
+  const msg=document.getElementById('status');
+  if(msg) msg.textContent='Gagal memuat komponen 3D. Periksa koneksi internet lalu muat ulang halaman.';
+});
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x0a1728);
+scene.fog=new THREE.Fog(0x0a1728,18,34);
+const camera=new THREE.PerspectiveCamera(48,stage.clientWidth/stage.clientHeight,.1,100);
+camera.position.set(10,9,13);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(stage.clientWidth,stage.clientHeight);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace; stage.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,1,0); controls.enableDamping=true;
+scene.add(new THREE.HemisphereLight(0xbad9ff,0x172238,2));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(5,12,8);key.castShadow=true;scene.add(key);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,22),new THREE.MeshStandardMaterial({color:0x101f32,roughness:.9}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(24,24,0x31506e,0x20374f);grid.position.y=-.02;scene.add(grid);
+const objects=[];
+function mat(color,metal=0.25,rough=.45){return new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough})}
+function box(parent,w,h,d,material,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function label(text,x,y,z,color='#eaf5ff'){
+ const c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=512;c.height=100;
+ ctx.fillStyle='rgba(5,15,28,.82)';ctx.roundRect(4,4,504,92,18);ctx.fill();
+ ctx.font='bold 40px Arial';ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(text,256,65);
+ const tex=new THREE.CanvasTexture(c);const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true}));
+ sprite.position.set(x,y,z);sprite.scale.set(2.7,.53,1);scene.add(sprite);
+}
+function makePC(name,x,z,color,ip){
+ const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+ const body=box(g,1.15,.78,.18,mat(0x253b54),0,.95,0);
+ const screen=box(g,1.02,.64,.035,mat(color,.35,.25),0,.97,.105);
+ const stand=box(g,.16,.32,.16,mat(0x71849a),0,.48,0);
+ box(g,.65,.07,.42,mat(0x71849a),0,.29,.02);
+ const kb=box(g,.82,.055,.32,mat(0x263c54),0,.12,.5);
+ const obj={name,desc:`${name} merupakan komputer client yang dapat memulai komunikasi dan meminta layanan dari server. Contoh alamat IP: ${ip}.`,group:g,position:new THREE.Vector3(x,.15,z),color};
+ objects.push({mesh:body,info:obj},{mesh:screen,info:obj},{mesh:stand,info:obj},{mesh:kb,info:obj});
+ label(name,x,2.05,z,color);
+ return obj;
+}
+function makeSwitch(){
+ const g=new THREE.Group();g.position.set(-.3,.8,0);scene.add(g);
+ const base=box(g,2.3,.38,1.15,mat(0x9b682b,.65),0,0,0);
+ for(let i=0;i<8;i++){const port=box(g,.13,.08,.12,mat(0x111a27),-.83+i*.23,.04,.59);box(g,.07,.025,.025,mat(0x5be2a0),-.83+i*.23,-.04,.66)}
+ const info={name:'Switch',desc:'Switch menghubungkan beberapa perangkat dalam satu jaringan lokal (LAN). Switch meneruskan frame ke port yang sesuai berdasarkan alamat MAC.'};
+ objects.push({mesh:base,info});label('SWITCH',-.3,1.65,0,'#ffd078');return info;
+}
+function makeRouter(){
+ const g=new THREE.Group();g.position.set(3.4,.65,0);scene.add(g);
+ const base=box(g,1.55,.42,1.05,mat(0x6556b0,.55),0,0,0);
+ for(let i=0;i<3;i++){const a=new THREE.Mesh(new THREE.CylinderGeometry(.025,.035,.85,10),mat(0xb6adff));a.position.set(-.48+i*.48,.55,-.25);a.rotation.z=-.12;g.add(a)}
+ const info={name:'Router',desc:'Router menghubungkan jaringan yang berbeda dan meneruskan paket IP menuju jaringan tujuan berdasarkan informasi routing.'};
+ objects.push({mesh:base,info});label('ROUTER',3.4,1.7,0,'#b8aaff');return info;
+}
+function makeServer(){
+ const g=new THREE.Group();g.position.set(7,.0,0);scene.add(g);
+ const base=box(g,1.2,2.15,.9,mat(0x285b49,.55),0,1.08,0);
+ for(let i=0;i<3;i++){box(g,.82,.42,.035,mat(0x102b27),0,.42+i*.62,.47);const led=new THREE.Mesh(new THREE.SphereGeometry(.055,12,12),mat(0x66e5a2,0,.2));led.position.set(-.42,.42+i*.62,.52);g.add(led)}
+ const info={name:'Server',desc:'Server menyediakan layanan atau sumber daya, seperti web, file, dan basis data. Server menerima permintaan client lalu mengirimkan respons.'};
+ objects.push({mesh:base,info});label('SERVER',7,2.55,0,'#78e6ae');return info;
+}
+const client=makePC('CLIENT A',-6,-2,0x1c9caf,'192.168.1.10');
+makePC('CLIENT B',-6,2,0x1c9caf,'192.168.1.11');
+const sw=makeSwitch(),router=makeRouter(),server=makeServer();
+function cable(a,b){
+ const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(...a),new THREE.Vector3(a[0]+(b[0]-a[0])*.33, .22, a[2]),new THREE.Vector3(a[0]+(b[0]-a[0])*.66,.22,b[2]),new THREE.Vector3(...b)]);
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,40,.035,8,false),mat(0x4e86ae,.4,.35));scene.add(tube);
+}
+cable([-6,.18,-2],[-.3,.95,0]);cable([-6,.18,2],[-.3,.95,0]);cable([-.3,.95,0],[3.4,.8,0]);cable([3.4,.8,0],[7,1,0]);
+const packet=new THREE.Mesh(new THREE.SphereGeometry(.16,20,20),new THREE.MeshStandardMaterial({color:0xffe66d,emissive:0x98731a,emissiveIntensity:1.4}));
+packet.visible=false;scene.add(packet);
+const path=[new THREE.Vector3(-6,1.25,-2),new THREE.Vector3(-3.2,1.25,-1.1),new THREE.Vector3(-.3,1.25,0),new THREE.Vector3(1.5,1.25,0),new THREE.Vector3(3.4,1.25,0),new THREE.Vector3(5.2,1.25,0),new THREE.Vector3(7,1.25,0)];
+let moving=false,t=0;const curve=new THREE.CatmullRomCurve3(path);
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+renderer.domElement.addEventListener('pointerdown',e=>{
+ const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects.map(o=>o.mesh));
+ if(hits.length){const info=objects.find(o=>o.mesh===hits[0].object).info;document.getElementById('deviceName').textContent=info.name;document.getElementById('deviceDesc').textContent=info.desc}
+});
+document.getElementById('start').onclick=()=>{t=0;moving=true;packet.visible=true;document.getElementById('status').textContent='Paket dikirim dari Client A menuju Switch, Router, lalu Server…'};
+document.getElementById('reset').onclick=()=>{moving=false;t=0;packet.visible=false;document.getElementById('status').textContent='Status: simulasi diulang.'};
+document.getElementById('view').onclick=()=>{camera.position.set(10,9,13);controls.target.set(0,1,0);controls.update()};
+function animate(){requestAnimationFrame(animate);controls.update();if(moving){t+=.0027;packet.position.copy(curve.getPoint(Math.min(t,1)));if(t>=1){moving=false;document.getElementById('status').textContent='Selesai: paket tiba di Server. Server dapat memproses permintaan dan mengirim respons.'}}renderer.render(scene,camera)}
+animate();
+const resize=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)});resize.observe(stage);
 </script>
 </body>
 </html>

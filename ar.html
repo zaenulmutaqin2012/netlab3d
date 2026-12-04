@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NETLAB 3D — AR Router</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#eaf2ff;font:15px Arial,sans-serif}
+header{padding:14px 20px;background:#0d1a2c;border-bottom:1px solid #29415f}
+.topbar{max-width:900px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav a{color:#b9cbe0;text-decoration:none;border:1px solid #36516f;border-radius:9px;padding:9px 12px;font-size:13px}
+.nav a:hover,.nav a.active{background:#08728a;border-color:#2ab0c6;color:white}
+.brand{font-size:12px;letter-spacing:2px;color:#55d9e8;font-weight:bold}
+main{max-width:900px;margin:auto;padding:22px}
+h1{font-size:clamp(25px,4vw,36px);margin:9px 0}
+p{color:#afc1d7;line-height:1.55}
+.card{background:#122139;border:1px solid #29415f;border-radius:14px;padding:16px;margin:16px 0}
+button,a.btn{display:inline-block;background:#08728a;color:white;border:1px solid #2ab0c6;padding:11px 15px;border-radius:9px;text-decoration:none;cursor:pointer}
+#arbox{position:relative;width:100%;min-height:300px;background:#02060b;border-radius:12px;overflow:hidden}
+a-scene{width:100%;height:65vh!important;min-height:420px;display:block}
+#status{position:absolute;z-index:10;left:10px;right:10px;top:10px;background:#071626d9;padding:10px;border-radius:8px;color:#8ce8bd;font-size:13px}
+.small{font-size:12px;color:#90a7c2}
+ol{color:#c5d4e6;line-height:1.7;padding-left:22px}
+@media(max-width:600px){main{padding:15px}a-scene{height:68vh!important;min-height:390px}header{padding:12px}.nav a{padding:8px 10px;font-size:12px}}
+</style>
+<script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
+</head>
+<body>
+<header><div class="topbar">
+<div class="brand">NETLAB 3D · INTERACTIVE COMPUTER NETWORKING</div>
+<nav class="nav"><a href="index.html">Laboratorium 3D</a><a class="active" href="ar.html">Laboratorium AR</a></nav>
+</div></header>
+<main>
+<div class="brand">LABORATORIUM AR</div>
+<h1>Melihat Router dalam Augmented Reality</h1>
+<p>Arahkan kamera ke marker HIRO. Model router 3D akan muncul di atas marker. Gerakkan HP mengitari marker untuk melihat model dari sudut berbeda.</p>
+<div class="card">
+<strong>Petunjuk penggunaan</strong>
+<ol>
+<li>Buka halaman ini melalui browser HP (Chrome disarankan).</li>
+<li>Izinkan akses kamera ketika browser meminta izin.</li>
+<li>Siapkan marker HIRO yang dicetak atau dibuka pada layar perangkat lain.</li>
+<li>Arahkan kamera ke marker sampai model router muncul.</li>
+</ol>
+<p class="small">Catatan: kamera membutuhkan halaman HTTPS atau localhost. Membuka file HTML langsung (file://) biasanya tidak dapat mengaktifkan kamera.</p>
+<a class="btn" href="https://raw.githubusercontent.com/AR-js-org/AR.js/master/data/images/HIRO.jpg" target="_blank" rel="noopener">Buka gambar marker HIRO</a>
+</div>
+<div id="arbox">
+<div id="status">Status: menunggu kamera dan marker HIRO…</div>
+<a-scene embedded
+  vr-mode-ui="enabled: false"
+  renderer="logarithmicDepthBuffer: true; precision: mediump;"
+  arjs="sourceType: webcam; debugUIEnabled: false; trackingMethod: best;">
+
+  <a-marker preset="hiro" id="hiroMarker">
+    <!-- Router: badan utama -->
+    <a-box position="0 0.45 0" width="1.35" height="0.28" depth="0.85"
+      material="color: #5146a5; metalness: 0.55; roughness: 0.32">
+      animation="property: rotation; to: 0 360 0; loop: true; dur: 9000; easing: linear"
+    </a-box>
+    <!-- Panel depan -->
+    <a-box position="0 0.45 0.435" width="1.12" height="0.13" depth="0.025"
+      material="color: #17243b"></a-box>
+    <!-- Lampu indikator -->
+    <a-sphere position="-0.43 0.48 0.46" radius="0.035" color="#42e69a"></a-sphere>
+    <a-sphere position="-0.28 0.48 0.46" radius="0.035" color="#42e69a"></a-sphere>
+    <a-sphere position="-0.13 0.48 0.46" radius="0.035" color="#ffd166"></a-sphere>
+    <a-sphere position="0.02 0.48 0.46" radius="0.035" color="#42e69a"></a-sphere>
+    <!-- Antena -->
+    <a-cylinder position="-0.48 0.88 -0.25" radius="0.025" height="0.75"
+      rotation="0 0 -10" color="#bac8dc"></a-cylinder>
+    <a-cylinder position="0.48 0.88 -0.25" radius="0.025" height="0.75"
+      rotation="0 0 10" color="#bac8dc"></a-cylinder>
+    <!-- Label -->
+    <a-text value="ROUTER JARINGAN" position="0 1.42 0" align="center"
+      color="#ffffff" width="3.8"></a-text>
+    <a-text value="Menghubungkan jaringan berbeda" position="0 1.20 0"
+      align="center" color="#b9eaff" width="3.1"></a-text>
+  </a-marker>
+  <a-entity camera></a-entity>
+</a-scene>
+</div>
+<div class="card">
+<strong>Apa yang dipelajari?</strong>
+<p>Router menghubungkan dua atau lebih jaringan yang berbeda dan meneruskan paket IP ke jaringan tujuan berdasarkan informasi routing. Pada model AR, amati badan router, antena, dan lampu indikator sebagai representasi perangkat.</p>
+<p class="small">Ini adalah model 3D edukatif sederhana, bukan replika perangkat router merek tertentu.</p>
+</div>
+</main>
+<script>
+const marker=document.getElementById('hiroMarker');
+const statusBox=document.getElementById('status');
+if(marker){
+ marker.addEventListener('markerFound',()=>statusBox.textContent='Marker terdeteksi. Router 3D ditampilkan!');
+ marker.addEventListener('markerLost',()=>statusBox.textContent='Marker tidak terlihat. Arahkan kamera kembali ke marker HIRO.');
+}
+</script>
+</body>
+</html>
